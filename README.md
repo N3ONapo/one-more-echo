@@ -2,7 +2,11 @@
 
 听锣，踩拍，掷石。上回送进接应棚的平安信，木兰这次见面还记得。
 
-![灯市长街实机](screenshots/market.png)
+[▶ 观看 89.6 秒实机宣传片](https://n3onapo.github.io/one-more-echo/pv.html)　·　[网页试玩](https://n3onapo.github.io/one-more-echo/)　·　[下载 MP4](https://raw.githubusercontent.com/N3ONapo/one-more-echo/main/docs/ripple.mp4)
+
+[![断桥雾蛟 · 点击观看预告片](docs/river.png)](https://n3onapo.github.io/one-more-echo/pv.html)
+
+短片使用 12 月 6 日版游戏分段录制。木兰重逢用已有护信记忆复现，两条河岸路线展示离线规则，散场戏单来自本地模型实测。手机段为配对手柄界面。
 
 ## 试玩
 
@@ -12,7 +16,7 @@
 
 ## 从灯市到三折戏
 
-- 跟着提灯姑娘学拍，走进灯市长街。清场后挑赐福，走右门进看棚。观察点灯顺序与桥路，留意界面标示的编排来源。
+- 跟着提灯姑娘学拍，走进灯市长街。开场先挑赐福，清场后走右门进看棚。观察点灯顺序与桥路，留意界面标示的编排来源。
 - 登船选戏。越剧《梁祝》里替英台传信，京剧《白蛇传》里看水旗辨浪，豫剧《花木兰》里护送传令兵。三折之后回到河口接最后一拍。
 - 在东沟选择护人递信。下趟回织机旁与木兰交谈，观察她对上局见闻的回应。查看散场戏单，回顾本局学到的戏曲知识。
 
@@ -31,3 +35,5 @@
 ## 版本与素材
 
 docs 是比赛用 Godot 网页构建，已压缩引擎，loader.js 负责在浏览器内解压。仓库源码版以项目原创曲目和合成短音替代不单独分发的第三方音轨，听感会与网页及视频略有差别。参见[发行版音乐署名](docs/CREDITS.txt)和[字体许可](game/art/teahouse/ui_font/UNIFONT-LICENSE.txt)。第三方素材遵循各自授权。
+
+宣传片配乐为《岁华流年》Fleeting Years，Music by 小逸Eiyue，来自 [Free Traditional Chinese Music Pack I](https://xiaoyi3606.itch.io/free-traditional-chinese-music-pack-i)。
