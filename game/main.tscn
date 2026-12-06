@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ccvoqilmes6ir"]
+
+[ext_resource type="Script" path="res://scenes/teahouse/encounter.gd" id="encounter"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/world.tscn" id="world"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/ribbon_girl.tscn" id="girl"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://scenes/teahouse/beat_clock.gd" id="clock"]
+[ext_resource type="Script" path="res://scenes/teahouse/tea_sound.gd" id="sound"]
+[ext_resource type="Script" path="res://scenes/teahouse/keyboard_input.gd" id="input"]
+[ext_resource type="Script" path="res://scenes/teahouse/dialogue_port.gd" id="dialogue"]
+
+[node name="Teahouse" type="Node3D" unique_id=1640400012]
+script = ExtResource("encounter")
+
+[node name="World" parent="." instance=ExtResource("world")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.02, 5)
+
+[node name="RibbonGirl" parent="." instance=ExtResource("girl")]
+position = Vector3(-1.25, 0, 2.2)
+
+[node name="PaperWalkers" type="Node3D" parent="."]
+
+[node name="BeatClock" type="Node" parent="."]
+script = ExtResource("clock")
+
+[node name="TeaSound" type="Node" parent="."]
+script = ExtResource("sound")
+
+[node name="DialoguePort" type="Node" parent="."]
+script = ExtResource("dialogue")
+
+[node name="KeyboardInput" type="Node" parent="."]
+script = ExtResource("input")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="Interface" instance=ExtResource("hud")]

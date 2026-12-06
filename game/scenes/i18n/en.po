@@ -1,0 +1,190 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "操作说明"
+msgstr "Controls"
+
+msgid "退出到桌面"
+msgstr "Quit to Desktop"
+
+msgid "新游戏"
+msgstr "New Game"
+
+msgid "继续游戏"
+msgstr "Continue"
+
+msgid "AI 如何入戏 ›"
+msgstr "AI Behind the Scenes ›"
+
+msgid "回到戏台"
+msgstr "Back to the Stage"
+
+msgid "‹ 上一页"
+msgstr "‹ Previous"
+
+msgid "下一页 ›"
+msgstr "Next ›"
+
+msgid "内置模型"
+msgstr "Bundled Model"
+
+msgid "本地服务"
+msgstr "Local Server"
+
+msgid "在线 API"
+msgstr "Online API"
+
+msgid "服务地址"
+msgstr "Server URL"
+
+msgid "模型名"
+msgstr "Model Name"
+
+msgid "API 密钥（仅本次运行）"
+msgstr "API Key (this session only)"
+
+msgid "测试连接"
+msgstr "Test Connection"
+
+msgid "保存"
+msgstr "Save"
+
+msgid "返回"
+msgstr "Back"
+
+msgid "服务端显示的模型名"
+msgstr "Model name shown on the server"
+
+msgid "已保存，下一次对白与排灯将使用此配置"
+msgstr "Saved. The next conversation and lantern pattern will use these settings."
+
+msgid "连接超时，请检查服务是否启动"
+msgstr "Connection timed out. Is the server running?"
+
+msgid "连接失败，请核对地址、网络及服务状态"
+msgstr "Connection failed. Check the URL, network and server."
+
+msgid "请检查密钥与访问权限"
+msgstr "Check your key and access permissions."
+
+msgid "请检查服务地址与模型名"
+msgstr "Check the server URL and model name."
+
+msgid "连接成功，模型已返回测试回复"
+msgstr "Connected. The model sent a test reply."
+
+msgid "已连接服务，未收到可用的对话回复"
+msgstr "Connected, but the model sent no usable reply."
+
+msgid "设置写入失败，请检查存档目录"
+msgstr "Could not save settings. Check the save folder."
+
+msgid "又一声"
+msgstr "One More Echo"
+
+msgid "移动"
+msgstr "Move"
+
+msgid "鼠标"
+msgstr "Mouse"
+
+msgid "瞄准"
+msgstr "Aim"
+
+msgid "右键"
+msgstr "Right click"
+
+msgid "按住环顾"
+msgstr "Hold to look around"
+
+msgid "方向＋空格"
+msgstr "Move + Space"
+
+msgid "朝移动方向闪避"
+msgstr "Dodge in that direction"
+
+msgid "单按空格"
+msgstr "Space alone"
+
+msgid "向后闪避"
+msgstr "Dodge back"
+
+msgid "提前补满四格"
+msgstr "Refill all four slots"
+
+msgid "全屏 / 窗口"
+msgstr "Toggle fullscreen"
+
+msgid "交谈 / 取物"
+msgstr "Talk / pick up"
+
+msgid "路线 / 戏单"
+msgstr "Route / playbill"
+
+msgid "渡口戏簿"
+msgstr "Ferry playbook"
+
+msgid "暂停"
+msgstr "Pause"
+
+msgid "按任意键开始"
+msgstr "Press any key to begin"
+
+msgid "佩戴耳机游玩效果更佳"
+msgstr "Best played with headphones"
+
+msgid "左键踩拍打"
+msgstr "Click on the beat"
+
+msgid "空匣自填"
+msgstr "Empty box refills"
+
+msgid "高音即满匣"
+msgstr "High note: box full"
+
+msgid "本趟难度"
+msgstr "Choose Difficulty"
+
+msgid "听戏　·　拍点宽"
+msgstr "Audience · Relaxed timing"
+
+msgid "正板　·　标准拍点"
+msgstr "Performer · Standard timing"
+
+msgid "加演　·　拍点紧"
+msgstr "Encore · Strict timing"
+
+msgid "跳过茶棚试拍"
+msgstr "Skip teahouse tutorial"
+
+msgid "难度未保存，请重试"
+msgstr "Could not save difficulty. Try again."
+
+msgid "行头　亮石 +%d　·　船钱 %d"
+msgstr "Starting gear: +%d bright stones · %d coins"
+
+msgid "服务返回 HTTP %d，%s"
+msgstr "Server returned HTTP %d. %s"
+
+msgid "服务地址已更改，请重新输入密钥"
+msgstr "Server URL changed. Enter your key again."
+
+msgid "正在测试连接…"
+msgstr "Testing connection…"
+
+msgid "请求未发出，请检查服务地址"
+msgstr "Request failed. Check the server URL."
+
+msgid "https://服务域名/v1"
+msgstr "https://your-server/v1"
+
+msgid "Qwen2.5 · 随游戏启动，在本机生成台词"
+msgstr "Qwen2.5 · Runs locally to generate dialogue"
+
+msgid "网页版使用预写对白，语言选择自动保存。"
+msgstr "Scripted dialogue. Language saves automatically."

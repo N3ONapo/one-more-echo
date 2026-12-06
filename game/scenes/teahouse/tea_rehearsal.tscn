@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/teahouse/tea_rehearsal.gd" id="lesson"]
+[ext_resource type="Script" path="res://scenes/campaign/road_target.gd" id="target"]
+[ext_resource type="Texture2D" path="res://art/campaign/road/side_gong.png" id="gong"]
+[ext_resource type="Texture2D" path="res://art/campaign/road/floor_seam.png" id="seam"]
+
+[sub_resource type="CylinderShape3D" id="disc"]
+radius = 0.88
+height = 0.27
+
+[node name="TeaRehearsal" type="Node3D"]
+script = ExtResource("lesson")
+
+[node name="Gong" type="StaticBody3D" parent="." groups=["stage_gongs", "practice_target"]]
+position = Vector3(0, 1.55, -1.6)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("target")
+
+[node name="Disc" type="CollisionShape3D" parent="Gong"]
+rotation = Vector3(1.570796, 0, 0)
+shape = SubResource("disc")
+
+[node name="Bronze" type="Sprite3D" parent="Gong"]
+texture = ExtResource("gong")
+pixel_size = 0.05
+texture_filter = 0
+shaded = false
+hframes = 2
+
+[node name="StrikeLane" type="Node3D" parent="."]
+visible = false
+
+[node name="Seam" type="Sprite3D" parent="StrikeLane"]
+texture = ExtResource("seam")
+pixel_size = 1.0
+texture_filter = 0
+shaded = false
+hframes = 2
+frame = 1
+scale = Vector3(0.058, 0.092, 1)
+rotation = Vector3(-1.570796, 0, 0)

@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title_screen.gd" id="script"]
+[ext_resource type="Texture2D" path="res://art/title/ferry_evening.png" id="river"]
+[ext_resource type="Texture2D" path="res://art/title/ferry_landing.png" id="bank"]
+[ext_resource type="Texture2D" path="res://art/title/egret_playbill.png" id="mark"]
+[ext_resource type="Shader" path="res://scenes/title/river_shimmer.gdshader" id="shimmer"]
+
+[ext_resource type="Texture2D" path="res://art/title/ticket_board.png" id="board"]
+
+[ext_resource type="PackedScene" path="res://scenes/title/controls_playbill.tscn" id="playbill"]
+[ext_resource type="Texture2D" path="res://art/teahouse/hud/lacquer_panel.png" id="lacquer"]
+[ext_resource type="Font" path="res://art/teahouse/ui_font/pixel_chinese.tres" id="type"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("shimmer")
+shader_parameter/waterline = 0.55
+
+[node name="TitleScreen" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+texture_filter = 1
+script = ExtResource("script")
+
+[node name="River" type="TextureRect" parent="."]
+material = SubResource("water")
+mouse_filter = 2
+texture = ExtResource("river")
+expand_mode = 1
+
+[node name="NearBank" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("bank")
+expand_mode = 1
+
+[node name="Board" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("board")
+expand_mode = 1
+
+[node name="Mark" type="TextureRect" parent="."]
+mouse_filter = 2
+texture = ExtResource("mark")
+expand_mode = 1
+
+[node name="Chapter" type="Label" parent="."]
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+
+[node name="Alternate" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Guide" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+text = "操作说明"
+flat = true
+
+[node name="Settings" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+text = "设置"
+flat = true
+
+[node name="Quit" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+text = "退出到桌面"
+flat = true
+
+[node name="AiLink" type="Button" parent="."]
+mouse_default_cursor_shape = 2
+text = "AI 如何入戏 ›"
+flat = true
+
+[node name="LanternNote" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.13, 0.21, 0.72)
+
+[node name="Paper" type="NinePatchRect" parent="LanternNote"]
+mouse_filter = 2
+texture = ExtResource("lacquer")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Heading" type="Label" parent="LanternNote/Paper"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.58, 1)
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 16
+text = "1 / 3　AI 编排河边看棚"
+
+[node name="Directions" type="Label" parent="LanternNote/Paper"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.81, 1)
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = 1
+autowrap_mode = 3
+
+[node name="Memory" type="Label" parent="LanternNote/Paper"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.58, 1)
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 16
+
+[node name="Witness" type="Label" parent="LanternNote/Paper"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.81, 1)
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = 1
+autowrap_mode = 3
+
+[node name="Fallback" type="Label" parent="LanternNote/Paper"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.73, 0.84, 0.81, 1)
+theme_override_fonts/font = ExtResource("type")
+theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = 1
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="LanternNote/Paper"]
+mouse_default_cursor_shape = 2
+text = "回到戏台"
+
+[node name="Prev" type="Button" parent="LanternNote/Paper"]
+mouse_default_cursor_shape = 2
+text = "‹ 上一页"
+
+[node name="Next" type="Button" parent="LanternNote/Paper"]
+mouse_default_cursor_shape = 2
+text = "下一页 ›"
+
+[node name="HelpShade" parent="." instance=ExtResource("playbill")]

@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/river_pavilion/twilight_sky.png" id="twilight_sky"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/distant_hills.png" id="distant_hills"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/river.png" id="river"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/riverside_houses.png" id="riverside_houses"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/stone_landing.png" id="stone_landing"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/opera_stage.png" id="opera_stage"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/opera_flags.png" id="opera_flags"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/willow.png" id="willow"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/awning_boat.png" id="awning_boat"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/lotus.png" id="lotus"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/river_lamp_small.png" id="river_lamp_small"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/river_lamp.png" id="river_lamp"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/boardwalk.png" id="boardwalk"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/flower_bank.png" id="flower_bank"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/low_stool.png" id="low_stool"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/tea_table.png" id="tea_table"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/canopy.png" id="canopy"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/paper_lantern_small.png" id="paper_lantern_small"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/paper_lantern_large.png" id="paper_lantern_large"]
+
+[node name="河边看棚" type="Node2D"]
+texture_filter = 1
+scale = Vector2(3, 3)
+
+[node name="暮空" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("twilight_sky")
+centered = false
+
+[node name="远山与岸线" type="Sprite2D" parent="."]
+position = Vector2(0, 58)
+texture = ExtResource("distant_hills")
+centered = false
+
+[node name="河面" type="Sprite2D" parent="."]
+position = Vector2(0, 108)
+texture = ExtResource("river")
+centered = false
+
+[node name="远岸民居" type="Sprite2D" parent="."]
+position = Vector2(80, 91)
+texture = ExtResource("riverside_houses")
+centered = false
+
+[node name="石埠" type="Sprite2D" parent="."]
+position = Vector2(145, 100)
+texture = ExtResource("stone_landing")
+centered = false
+
+[node name="河心戏台" type="Sprite2D" parent="."]
+position = Vector2(179, 77)
+texture = ExtResource("opera_stage")
+centered = false
+
+[node name="戏旗" type="Sprite2D" parent="."]
+position = Vector2(156, 81)
+texture = ExtResource("opera_flags")
+centered = false
+
+[node name="岸柳" type="Sprite2D" parent="."]
+position = Vector2(0, 21)
+texture = ExtResource("willow")
+centered = false
+
+[node name="乌篷船" type="Sprite2D" parent="."]
+position = Vector2(51, 119)
+texture = ExtResource("awning_boat")
+centered = false
+
+[node name="水面浮叶" type="Sprite2D" parent="."]
+position = Vector2(104, 151)
+texture = ExtResource("lotus")
+centered = false
+
+[node name="远处河灯" type="Sprite2D" parent="."]
+position = Vector2(178, 127)
+texture = ExtResource("river_lamp_small")
+centered = false
+
+[node name="中景河灯" type="Sprite2D" parent="."]
+position = Vector2(163, 137)
+texture = ExtResource("river_lamp_small")
+centered = false
+
+[node name="近处河灯" type="Sprite2D" parent="."]
+position = Vector2(126, 172)
+texture = ExtResource("river_lamp")
+centered = false
+
+[node name="木栈道" type="Sprite2D" parent="."]
+position = Vector2(141, 111)
+texture = ExtResource("boardwalk")
+centered = false
+
+[node name="近岸花草" type="Sprite2D" parent="."]
+position = Vector2(0, 156)
+texture = ExtResource("flower_bank")
+centered = false
+
+[node name="案后矮凳" type="Sprite2D" parent="."]
+position = Vector2(314, 154)
+texture = ExtResource("low_stool")
+centered = false
+
+[node name="茶案" type="Sprite2D" parent="."]
+position = Vector2(289, 140)
+texture = ExtResource("tea_table")
+centered = false
+
+[node name="矮凳" type="Sprite2D" parent="."]
+position = Vector2(270, 167)
+texture = ExtResource("low_stool")
+centered = false
+
+[node name="看棚" type="Sprite2D" parent="."]
+position = Vector2(296, 10)
+texture = ExtResource("canopy")
+centered = false
+
+[node name="远纸灯" type="Sprite2D" parent="."]
+position = Vector2(317, 69)
+texture = ExtResource("paper_lantern_small")
+centered = false
+
+[node name="近纸灯" type="Sprite2D" parent="."]
+position = Vector2(334, 55)
+texture = ExtResource("paper_lantern_large")
+centered = false

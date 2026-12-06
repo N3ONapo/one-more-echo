@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/teahouse/ribbon_girl.gd" id="girl"]
+[ext_resource type="Texture2D" path="res://art/teahouse/actors/ribbon_girl.png" id="drawing"]
+[ext_resource type="Texture2D" path="res://art/teahouse/actors/paper_shadow.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://art/teahouse/actors/quest_question.png" id="question"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.285
+height = 0.91
+
+[sub_resource type="CylinderShape3D" id="head"]
+radius = 0.37
+height = 0.35
+
+[sub_resource type="SphereShape3D" id="marker_pick"]
+radius = 0.205
+
+[node name="RibbonGirl" type="StaticBody3D"]
+script = ExtResource("girl")
+
+[node name="FootShadow" type="Sprite3D" parent="."]
+position = Vector3(0, 0.018, 0)
+rotation = Vector3(-1.5708, 0, 0)
+texture = ExtResource("shadow")
+pixel_size = 0.021
+texture_filter = 0
+
+[node name="Sprite" type="Sprite3D" parent="."]
+texture = ExtResource("drawing")
+hframes = 3
+billboard = 2
+texture_filter = 0
+shaded = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.51, 0)
+shape = SubResource("body")
+
+[node name="HeadShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.015, 0)
+shape = SubResource("head")
+
+[node name="BubbleAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 1.49, 0)
+
+[node name="QuestMarker" type="Node3D" parent="."]
+position = Vector3(0, 1.82, 0)
+
+[node name="Question" type="Sprite3D" parent="QuestMarker"]
+texture = ExtResource("question")
+hframes = 2
+pixel_size = 0.017
+texture_filter = 0
+billboard = 2
+alpha_cut = 1
+cast_shadow = 0
+shaded = false
+no_depth_test = false
+
+[node name="PickArea" type="Area3D" parent="QuestMarker" groups=["ribbon_girl_marker"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape3D" parent="QuestMarker/PickArea"]
+shape = SubResource("marker_pick")

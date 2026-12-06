@@ -1,0 +1,81 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/hardware/esp32_bench.gd" id="1"]
+[ext_resource type="Font" path="res://art/teahouse/ui_font/pixel_chinese.tres" id="2"]
+
+[sub_resource type="Theme" id="Theme"]
+default_font = ExtResource("2")
+default_font_size = 18
+
+[node name="ESP32Bench" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Stack" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Margin/Stack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "四响匣　ESP32 裸板联调"
+
+[node name="Address" type="Label" parent="Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Connection" type="Label" parent="Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "等待板子连接"
+autowrap_mode = 3
+
+[node name="Counter" type="Label" parent="Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "本次联调收到 0 次按下"
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Stack"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Capture" type="Button" parent="Margin/Stack/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "拍一张照片"
+
+[node name="Chime" type="Button" parent="Margin/Stack/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "播放提示音"
+
+[node name="Status" type="Label" parent="Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Photo" type="TextureRect" parent="Margin/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5

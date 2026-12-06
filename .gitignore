@@ -1,0 +1,10 @@
+.godot/
+.beckett/
+.env*
+.DS_Store
+*.log
+*.key
+*.pem
+*.gguf
+.mcp.json
+export_credentials.cfg

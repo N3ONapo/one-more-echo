@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/teahouse/hud.gd" id="hud_script"]
+[ext_resource type="Script" path="res://scenes/teahouse/npc_bubble.gd" id="npc_bubble"]
+[ext_resource type="Script" path="res://scenes/teahouse/card_illustration.gd" id="card_illustration"]
+[ext_resource type="Script" path="res://scenes/campaign/minimap.gd" id="minimap"]
+
+[ext_resource type="PackedScene" path="res://scenes/teahouse/stage_interval.tscn" id="interval"]
+
+[node name="TeaHouseHUD" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("hud_script")
+
+[node name="Minimap" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("minimap")
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Card/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Card/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Card/Content"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Illustration" type="Control" parent="Card/Content"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("card_illustration")
+
+[node name="Result" type="Label" parent="Card/Content"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="NextStop" type="Label" parent="Card/Content"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Action" type="Button" parent="Card/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+
+[node name="NpcBubble" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+script = ExtResource("npc_bubble")
+
+[node name="Interval" parent="." instance=ExtResource("interval")]
+
+[node name="LeaveShade" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07, 0.11, 0.16, 0.87)
+
+[node name="Center" type="CenterContainer" parent="LeaveShade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="LeaveShade/Center"]
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="LeaveShade/Center/Panel"]
+theme_override_constants/separation = 12
+
+[node name="Prompt" type="Label" parent="LeaveShade/Center/Panel/Content"]
+horizontal_alignment = 1
+
+[node name="Checkpoint" type="Label" parent="LeaveShade/Center/Panel/Content"]
+horizontal_alignment = 1
+
+[node name="Choices" type="HBoxContainer" parent="LeaveShade/Center/Panel/Content"]
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Cancel" type="Button" parent="LeaveShade/Center/Panel/Content/Choices"]
+mouse_default_cursor_shape = 2
+text = "取消"
+
+[node name="Leave" type="Button" parent="LeaveShade/Center/Panel/Content/Choices"]
+mouse_default_cursor_shape = 2

@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/model_settings.gd" id="settings"]
+
+[node name="ModelSettings" type="ColorRect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.065, 0.09, 0.14, 0.78)
+texture_filter = 1
+script = ExtResource("settings")
+
+[node name="Panel" type="PanelContainer" parent="."]
+mouse_filter = 0
+
+[node name="Column" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Panel/Column"]
+text = "设置"
+
+[node name="Language" type="OptionButton" parent="Panel/Column"]
+mouse_default_cursor_shape = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Column"]
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Form" type="VBoxContainer" parent="Panel/Column/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Modes" type="HBoxContainer" parent="Panel/Column/Scroll/Form"]
+theme_override_constants/separation = 8
+
+[node name="Bundled" type="Button" parent="Panel/Column/Scroll/Form/Modes"]
+text = "内置模型"
+toggle_mode = true
+mouse_default_cursor_shape = 2
+
+[node name="Local" type="Button" parent="Panel/Column/Scroll/Form/Modes"]
+text = "本地服务"
+toggle_mode = true
+mouse_default_cursor_shape = 2
+
+[node name="Api" type="Button" parent="Panel/Column/Scroll/Form/Modes"]
+text = "在线 API"
+toggle_mode = true
+mouse_default_cursor_shape = 2
+
+[node name="AddressLabel" type="Label" parent="Panel/Column/Scroll/Form"]
+text = "服务地址"
+
+[node name="Address" type="LineEdit" parent="Panel/Column/Scroll/Form"]
+custom_minimum_size = Vector2(0, 30)
+
+[node name="ModelLabel" type="Label" parent="Panel/Column/Scroll/Form"]
+text = "模型名"
+
+[node name="Model" type="LineEdit" parent="Panel/Column/Scroll/Form"]
+custom_minimum_size = Vector2(0, 30)
+
+[node name="KeyLabel" type="Label" parent="Panel/Column/Scroll/Form"]
+text = "API 密钥（仅本次运行）"
+
+[node name="Key" type="LineEdit" parent="Panel/Column/Scroll/Form"]
+custom_minimum_size = Vector2(0, 30)
+secret = true
+secret_character = "●"
+
+[node name="Status" type="Label" parent="Panel/Column"]
+visible = false
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Column"]
+theme_override_constants/separation = 8
+
+[node name="Test" type="Button" parent="Panel/Column/Actions"]
+text = "测试连接"
+mouse_default_cursor_shape = 2
+
+[node name="Space" type="Control" parent="Panel/Column/Actions"]
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Save" type="Button" parent="Panel/Column/Actions"]
+text = "保存"
+mouse_default_cursor_shape = 2
+
+[node name="Back" type="Button" parent="Panel/Column/Actions"]
+text = "返回"
+mouse_default_cursor_shape = 2

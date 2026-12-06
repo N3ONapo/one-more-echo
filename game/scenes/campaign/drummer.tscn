@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/campaign/ferry/old_drummer.png" id="drawing"]
+[ext_resource type="Texture2D" path="res://art/teahouse/actors/quest_question.png" id="question"]
+
+[ext_resource type="Texture2D" path="res://art/teahouse/actors/paper_shadow.png" id="foot_shadow"]
+
+[ext_resource type="Script" path="res://scenes/teahouse/cast_name.gd" id="cast_name"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.34
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="mark"]
+radius = 0.22
+
+[sub_resource type="Animation" id="anim_rest"]
+resource_name = "rest"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="anim_one_tap"]
+resource_name = "one_tap"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26, 0.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 0]
+}
+
+[sub_resource type="Animation" id="anim_two_taps"]
+resource_name = "two_taps"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26, 0.44, 0.7, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 1, 2, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="stickwork"]
+_data = {&"RESET": SubResource("anim_rest"), &"one_tap": SubResource("anim_one_tap"), &"two_taps": SubResource("anim_two_taps")}
+
+[node name="OldDrummer" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="FootShadow" type="Sprite3D" parent="."]
+position = Vector3(0, 0.018, 0)
+rotation = Vector3(-1.5708, 0, 0)
+texture = ExtResource("foot_shadow")
+pixel_size = 0.024
+texture_filter = 0
+cast_shadow = 0
+
+[node name="Stickwork" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("stickwork")}
+
+[node name="Sprite" type="Sprite3D" parent="."]
+position = Vector3(0, 0.88, 0)
+texture = ExtResource("drawing")
+hframes = 3
+pixel_size = 0.0196
+billboard = 2
+texture_filter = 0
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.94, 0)
+shape = SubResource("body")
+
+[node name="Footprint" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Footprint"]
+position = Vector3(0, 0.94, 0)
+shape = SubResource("body")
+
+[node name="CastName" type="Label3D" parent="."]
+position = Vector3(0, 1.93, 0)
+script = ExtResource("cast_name")
+who = &"old_drummer"
+
+[node name="Question" type="Sprite3D" parent="."]
+position = Vector3(0, 2.30, 0)
+texture = ExtResource("question")
+pixel_size = 0.016
+hframes = 2
+billboard = 2
+texture_filter = 0
+
+[node name="QuestionHit" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.30, 0)
+shape = SubResource("mark")

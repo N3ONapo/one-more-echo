@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/controls_playbill.gd" id="playbill_script"]
+
+[node name="ControlsPlaybill" type="ColorRect"]
+process_mode = 3
+texture_filter = 1
+script = ExtResource("playbill_script")
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.10, 0.13, 0.21, 0.77)
+
+[node name="Panel" type="Panel" parent="."]
+
+[node name="Contents" type="Control" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Panel/Contents"]
+text = "操作说明"
+
+[node name="Rule" type="ColorRect" parent="Panel/Contents"]
+mouse_filter = 2
+color = Color(0.70, 0.44, 0.37, 1)
+
+[node name="Keys" type="GridContainer" parent="Panel/Contents"]
+columns = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 3
+
+[node name="Back" type="Button" parent="Panel/Contents"]
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 0
+text = "回到戏台"

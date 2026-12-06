@@ -1,0 +1,5793 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/teahouse/world.gd" id="world"]
+[ext_resource type="Shader" path="res://art/teahouse/world/pixel_surface.gdshader" id="pixel"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/flagstones.png" id="Tex_flagstones"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/timber.png" id="Tex_timber"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/roof_tiles.png" id="Tex_roof_tiles"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/awning_cloth.png" id="Tex_awning_cloth"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/water_ripples.png" id="Tex_water_ripples"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/evening_over_teahouse.png" id="Tex_river_dusk"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/paper_lantern_large.png" id="Tex_paper_lantern_large"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/teahouse_plaque.png" id="Tex_teahouse_plaque"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/tea_banner.png" id="Tex_tea_banner"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/paper_lantern_small.png" id="Tex_paper_lantern_small"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/market_plaque.png" id="Tex_market_plaque"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/willow.png" id="Tex_willow"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/awning_boat.png" id="Tex_awning_boat"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/lotus.png" id="Tex_lotus"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/flower_bank.png" id="Tex_flower_bank"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/riverside_houses.png" id="Tex_riverside_houses"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/opera_stage.png" id="Tex_opera_stage"]
+[ext_resource type="Texture2D" path="res://art/river_pavilion/opera_flags.png" id="Tex_opera_flags"]
+[ext_resource type="Texture2D" path="res://art/campaign/sets/troupe_quay_standard.png" id="Tex_troupe_standard"]
+
+[ext_resource type="Texture2D" path="res://art/teahouse/world/tea_drying_basket.png" id="Tex_tea_drying_basket"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/teacourt_paving.png" id="Tex_teacourt_paving"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/egret_split_curtain.png" id="Tex_egret_split_curtain"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/camellia_spandrel.png" id="Tex_camellia_spandrel"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/trellised_wisteria.png" id="Tex_trellised_wisteria"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/river_carp_lantern.png" id="Tex_river_carp_lantern"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/river_reflections.png" id="Tex_river_reflections"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/clay_ridge_tail.png" id="Tex_clay_ridge_tail"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/potters_window.png" id="Tex_potters_window"]
+[ext_resource type="Texture2D" path="res://art/teahouse/world/leaning_quay_willow.png" id="Tex_leaning_quay_willow"]
+[ext_resource type="Shader" path="res://art/teahouse/world/teahouse_water.gdshader" id="water_shader"]
+
+[sub_resource type="ShaderMaterial" id="Mat_post"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.65882, 0.45882, 0.41961, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_red"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.76078, 0.45098, 0.41961, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_endgrain"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.8, 0.60392, 0.49804, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_edge"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.9098, 0.77255, 0.58824, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_dark"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.46667, 0.44314, 0.52157, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_stone"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.76863, 0.72549, 0.72941, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_base"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.63529, 0.63922, 0.69412, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_porcelain"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.86667, 0.92941, 0.89412, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_glaze"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.53333, 0.7098, 0.71765, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_plaster"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.94118, 0.87451, 0.80392, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_coolwall"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.87059, 0.84706, 0.83137, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_warmwall"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.9098, 0.79216, 0.72941, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_lattice"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.54902, 0.4902, 0.52157, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_rose"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.7451, 0.5098, 0.57255, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_flagred"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.84706, 0.53725, 0.50588, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_flagblue"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.51373, 0.71765, 0.72941, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_flagyellow"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.92941, 0.84314, 0.59216, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_teal"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.55294, 0.74118, 0.71373, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_gold"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.94118, 0.80784, 0.53333, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_ink"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.43922, 0.43137, 0.51373, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_reed"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.67059, 0.73333, 0.6, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_coolwood"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.6549, 0.6, 0.65098, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_shadow"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(0.67843, 0.62353, 0.64314, 1)
+shader_parameter/repeats = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(1.0, 1.0, 1.0, 1)
+shader_parameter/repeats = Vector2(0.4, 0.4)
+shader_parameter/pattern = ExtResource("Tex_flagstones")
+
+[sub_resource type="ShaderMaterial" id="Mat_board"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(1.0, 1.0, 1.0, 1)
+shader_parameter/repeats = Vector2(0.45, 0.5)
+shader_parameter/pattern = ExtResource("Tex_timber")
+
+[sub_resource type="ShaderMaterial" id="Mat_tile"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(1.0, 1.0, 1.0, 1)
+shader_parameter/repeats = Vector2(0.62, 0.6)
+shader_parameter/pattern = ExtResource("Tex_roof_tiles")
+
+[sub_resource type="ShaderMaterial" id="Mat_cloth"]
+shader = ExtResource("pixel")
+shader_parameter/pigment = Color(1.0, 1.0, 1.0, 1)
+shader_parameter/repeats = Vector2(0.38, 0.38)
+shader_parameter/pattern = ExtResource("Tex_awning_cloth")
+
+[sub_resource type="ShaderMaterial" id="Mat_water"]
+shader = ExtResource("water_shader")
+shader_parameter/ripples = ExtResource("Tex_water_ripples")
+shader_parameter/reflections = ExtResource("Tex_river_reflections")
+
+[sub_resource type="ShaderMaterial" id="Mat_courtyard"]
+shader = ExtResource("pixel")
+shader_parameter/repeats = Vector2(0.06622517, 0.05291005)
+shader_parameter/pattern_offset = Vector2(0.5, 0.5)
+shader_parameter/pattern = ExtResource("Tex_teacourt_paving")
+
+[sub_resource type="BoxMesh" id="Cube"]
+
+
+[sub_resource type="CylinderMesh" id="Pot"]
+top_radius = 0.43
+bottom_radius = 0.32
+height = 1.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Cup"]
+top_radius = 0.47
+bottom_radius = 0.32
+height = 1.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="SphereMesh" id="Clay"]
+radial_segments = 10
+rings = 4
+height = 1.0
+radius = 0.5
+
+[sub_resource type="PanoramaSkyMaterial" id="Panorama"]
+panorama = ExtResource("Tex_river_dusk")
+filter = false
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Panorama")
+
+[sub_resource type="Environment" id="Dusk"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(1.0, 0.92941, 0.89412, 1)
+ambient_light_energy = 0.92
+reflected_light_source = 2
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(15.1, 0.46, 18.9)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.4, 2.6, 18.9)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(15.1, 2.6, 0.36)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(15.1, 2.6, 0.32)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(0.16, 3.38, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(1.8, 0.9, 0.87)
+
+[sub_resource type="BoxShape3D" id="Shape6"]
+size = Vector3(0.68, 0.52, 0.48)
+
+[sub_resource type="BoxShape3D" id="Shape7"]
+size = Vector3(0.14, 3.18, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape8"]
+size = Vector3(0.58, 3.26, 0.56)
+
+[sub_resource type="BoxShape3D" id="Shape9"]
+size = Vector3(4.22, 2.76, 0.27)
+
+[sub_resource type="BoxShape3D" id="Shape10"]
+size = Vector3(0.19, 2.94, 0.19)
+
+[node name="TeahouseWorld" type="Node3D"]
+script = ExtResource("world")
+
+[node name="Twilight" type="WorldEnvironment" parent="."]
+environment = SubResource("Dusk")
+
+[node name="SkyFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.95, -0.58, 0)
+light_color = Color(1.0, 0.92157, 0.82745, 1)
+light_energy = 0.7
+shadow_enabled = false
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="Courtyard" type="Node3D" parent="."]
+
+[node name="Town" type="Node3D" parent="."]
+
+[node name="Riverbank" type="Node3D" parent="."]
+
+[node name="TroupeMooringStandard" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-7.3, 1.72, -1.21)
+rotation = Vector3(0, 0.53, 0)
+texture = ExtResource("Tex_troupe_standard")
+pixel_size = 0.0478
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="MarketGate" type="Node3D" parent="."]
+
+[node name="TeaCourt1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.23, -1.25)
+scale = Vector3(15.1, 0.46, 18.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_courtyard")
+cast_shadow = 0
+
+[node name="CourtFloor" type="StaticBody3D" parent="Ground"]
+position = Vector3(0, -0.23, -1.25)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/CourtFloor"]
+shape = SubResource("Shape0")
+
+[node name="MarketStreet1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.055, -16)
+scale = Vector3(6.2, 0.1, 13)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_floor")
+cast_shadow = 0
+
+[node name="TownFoundation1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(12, -0.2, -1)
+scale = Vector3(9, 0.3, 38)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="RearLanding1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.22, 10)
+scale = Vector3(26, 0.28, 5)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_floor")
+cast_shadow = 0
+
+[node name="River1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-3, -0.78, -8)
+scale = Vector3(140, 0.16, 120)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_water")
+cast_shadow = 0
+
+[node name="Curb1" type="MeshInstance3D" parent="Ground"]
+position = Vector3(-7.4, 0.035, -1.35)
+scale = Vector3(0.22, 0.07, 18.65)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Curb2" type="MeshInstance3D" parent="Ground"]
+position = Vector3(7.4, 0.035, -1.35)
+scale = Vector3(0.22, 0.07, 18.65)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="QuayBoundary" type="StaticBody3D" parent="Ground"]
+position = Vector3(-7.57, 1, -1.3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/QuayBoundary"]
+shape = SubResource("Shape1")
+
+[node name="TownBoundary" type="StaticBody3D" parent="Ground"]
+position = Vector3(7.53, 1, -1.3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/TownBoundary"]
+shape = SubResource("Shape1")
+
+[node name="RearBoundary" type="StaticBody3D" parent="Ground"]
+position = Vector3(0, 1, 8.03)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/RearBoundary"]
+shape = SubResource("Shape2")
+
+[node name="MarketBoundary" type="StaticBody3D" parent="Ground"]
+position = Vector3(0, 1, -10.78)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Ground/MarketBoundary"]
+shape = SubResource("Shape3")
+
+[node name="Rail1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.78, -1.295)
+scale = Vector3(18.41, 0.11, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Rail2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.38, -1.295)
+scale = Vector3(18.41, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Post1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, 7.91)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, 7.91)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, 5.6088)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, 5.6088)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, 3.3075)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, 3.3075)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, 1.0062)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, 1.0062)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -1.295)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -1.295)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -3.5962)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -3.5962)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -5.8975)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -5.8975)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -8.1988)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -8.1988)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -10.5)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -10.5)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.005, 0.78, 7.83)
+scale = Vector3(14.75, 0.11, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Rail4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.005, 0.38, 7.83)
+scale = Vector3(14.75, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Post10" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.37, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap10" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.37, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post11" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.2629, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap11" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.2629, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post12" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.1557, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap12" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.1557, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post13" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.0486, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap13" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.0486, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post14" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.0586, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap14" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.0586, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post15" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.1657, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap15" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.1657, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post16" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.2729, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap16" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.2729, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post17" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, 7.83)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap17" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, 7.83)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Rail5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.69, 0.78, -10.51)
+scale = Vector3(5.38, 0.11, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Rail6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.69, 0.38, -10.51)
+scale = Vector3(5.38, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Post18" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap18" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-7.38, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post19" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.69, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap19" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.69, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post20" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap20" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Rail7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.69, 0.78, -10.51)
+scale = Vector3(5.38, 0.11, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Rail8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.69, 0.38, -10.51)
+scale = Vector3(5.38, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -0, 0)
+
+[node name="Post21" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap21" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post22" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.69, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap22" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.69, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post23" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -10.51)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap23" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -10.51)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Rail9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.78, -1.32)
+scale = Vector3(18.34, 0.11, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Rail10" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.38, -1.32)
+scale = Vector3(18.34, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Post24" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -10.49)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap24" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -10.49)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post25" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -8.1975)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap25" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -8.1975)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post26" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -5.905)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap26" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -5.905)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post27" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -3.6125)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap27" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -3.6125)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post28" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, -1.32)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap28" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, -1.32)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post29" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, 0.9725)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap29" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, 0.9725)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post30" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, 3.265)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap30" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, 3.265)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post31" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, 5.5575)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap31" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, 5.5575)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Post32" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.47, 7.85)
+scale = Vector3(0.16, 0.94, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="PostCap32" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(7.38, 0.96, 7.85)
+scale = Vector3(0.22, 0.07, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="TeaAwning" type="Node3D" parent="Courtyard"]
+position = Vector3(0, 0, 5.78)
+
+[node name="Post1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 1.72, -1.525)
+scale = Vector3(0.15, 3.44, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Binding1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 0.37, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 2.99, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding3" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 3.12, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="PostSolid1" type="StaticBody3D" parent="Courtyard/TeaAwning" groups=["charge_obstacle"]]
+position = Vector3(-3.95, 1.69, -1.525)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaAwning/PostSolid1"]
+shape = SubResource("Shape4")
+
+[node name="Post2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 1.72, 1.525)
+scale = Vector3(0.15, 3.44, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Binding4" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 0.37, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding5" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 2.99, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding6" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 3.12, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="PostSolid2" type="StaticBody3D" parent="Courtyard/TeaAwning" groups=["charge_obstacle"]]
+position = Vector3(-3.95, 1.69, 1.525)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaAwning/PostSolid2"]
+shape = SubResource("Shape4")
+
+[node name="Post3" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 1.72, -1.525)
+scale = Vector3(0.15, 3.44, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Binding7" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 0.37, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding8" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 2.99, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding9" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 3.12, -1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="PostSolid3" type="StaticBody3D" parent="Courtyard/TeaAwning" groups=["charge_obstacle"]]
+position = Vector3(3.95, 1.69, -1.525)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaAwning/PostSolid3"]
+shape = SubResource("Shape4")
+
+[node name="Post4" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 1.72, 1.525)
+scale = Vector3(0.15, 3.44, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Binding10" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 0.37, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding11" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 2.99, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Binding12" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 3.12, 1.525)
+scale = Vector3(0.18, 0.052, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="PostSolid4" type="StaticBody3D" parent="Courtyard/TeaAwning" groups=["charge_obstacle"]]
+position = Vector3(3.95, 1.69, 1.525)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaAwning/PostSolid4"]
+shape = SubResource("Shape4")
+
+[node name="Beam1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.19, -1.525)
+scale = Vector3(8.1, 0.19, 0.17)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.19, 1.525)
+scale = Vector3(8.1, 0.19, 0.17)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rafter1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.95, 3.25, 0)
+scale = Vector3(0.19, 0.12, 3.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Rafter2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.95, 3.25, 0)
+scale = Vector3(0.19, 0.12, 3.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Canopy1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.52, -0.793)
+scale = Vector3(8.52, 0.09, 1.9685)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(-0.16, 0, 0)
+
+[node name="Beam3" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.28, -1.765)
+scale = Vector3(8.54, 0.19, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Canopy2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.52, 0.793)
+scale = Vector3(8.52, 0.09, 1.9685)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(0.16, 0, 0)
+
+[node name="Beam4" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(0, 3.28, 1.765)
+scale = Vector3(8.54, 0.19, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Brace1" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.4258, 2.93, -1.525)
+scale = Vector3(1.0021, 0.075, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 0, 0.47689)
+
+[node name="Brace2" type="MeshInstance3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.4258, 2.93, -1.525)
+scale = Vector3(1.0021, 0.075, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 0, 2.6647)
+
+[node name="PaperLanternLeft1" type="Sprite3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.002, 2.72, -1.575)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.024889
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="PaperLantern1" type="Sprite3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.002, 2.72, -1.575)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.024889
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="TeaMasterTable" type="Node3D" parent="Courtyard"]
+position = Vector3(0, 0, 6.67)
+
+[node name="Top1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0, 0.83, 0)
+scale = Vector3(1.82, 0.14, 0.88)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="Leg1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg2" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Leg3" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg4" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0, 0.32, 0)
+scale = Vector3(1.55, 0.085, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Solid" type="StaticBody3D" parent="Courtyard/TeaMasterTable" groups=["charge_obstacle"]]
+position = Vector3(0, 0.45, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaMasterTable/Solid"]
+shape = SubResource("Shape5")
+
+[node name="Cloth1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.52, 0.912, -0.02)
+scale = Vector3(0.36, 0.018, 0.77)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="Cloth2" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.52, 0.79, 0.436)
+scale = Vector3(0.36, 0.24, 0.025)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="WovenStripe1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.415, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="WovenStripe2" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.625, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teapot1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.39, 1.06, 0.02)
+scale = Vector3(0.43, 0.31, 0.34)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Lid1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.39, 1.225, 0.02)
+scale = Vector3(0.26, 0.05, 0.23)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Spout1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.59, 1.1, 0.02)
+scale = Vector3(0.21, 0.075, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, -0.4)
+
+[node name="Knob1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(-0.39, 1.26, 0.02)
+scale = Vector3(0.06, 0.06, 0.06)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Teacup1" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.11, 0.966, 0.15)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teacup2" type="MeshInstance3D" parent="Courtyard/TeaMasterTable"]
+position = Vector3(0.34, 0.966, -0.13)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="RiversideTeaTable" type="Node3D" parent="Courtyard"]
+position = Vector3(-5.52, 0, -0.95)
+rotation = Vector3(0, -0.25, 0)
+
+[node name="Top1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0, 0.83, 0)
+scale = Vector3(1.82, 0.14, 0.88)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="Leg1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg2" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Leg3" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg4" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0, 0.32, 0)
+scale = Vector3(1.55, 0.085, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Solid" type="StaticBody3D" parent="Courtyard/RiversideTeaTable" groups=["charge_obstacle"]]
+position = Vector3(0, 0.45, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/RiversideTeaTable/Solid"]
+shape = SubResource("Shape5")
+
+[node name="Cloth1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.52, 0.912, -0.02)
+scale = Vector3(0.36, 0.018, 0.77)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="Cloth2" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.52, 0.79, 0.436)
+scale = Vector3(0.36, 0.24, 0.025)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="WovenStripe1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.415, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="WovenStripe2" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.625, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teapot1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.39, 1.06, 0.02)
+scale = Vector3(0.43, 0.31, 0.34)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Lid1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.39, 1.225, 0.02)
+scale = Vector3(0.26, 0.05, 0.23)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Spout1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.59, 1.1, 0.02)
+scale = Vector3(0.21, 0.075, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, -0.4)
+
+[node name="Knob1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(-0.39, 1.26, 0.02)
+scale = Vector3(0.06, 0.06, 0.06)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Teacup1" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.11, 0.966, 0.15)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teacup2" type="MeshInstance3D" parent="Courtyard/RiversideTeaTable"]
+position = Vector3(0.34, 0.966, -0.13)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Stool1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.7, 0.45, 0.09)
+scale = Vector3(0.69, 0.13, 0.48)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="StoolLeg1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.93, 0.22, 0.09)
+scale = Vector3(0.095, 0.42, 0.33)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="StoolLeg2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.47, 0.22, 0.09)
+scale = Vector3(0.095, 0.42, 0.33)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="StoolSolid1" type="StaticBody3D" parent="Courtyard" groups=["charge_obstacle"]]
+position = Vector3(-5.7, 0.26, 0.09)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/StoolSolid1"]
+shape = SubResource("Shape6")
+
+[node name="MarketTeaTable" type="Node3D" parent="Courtyard"]
+position = Vector3(5.28, 0, -3.56)
+rotation = Vector3(0, 0.16, 0)
+
+[node name="Top1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0, 0.83, 0)
+scale = Vector3(1.82, 0.14, 0.88)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="Leg1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg2" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Leg3" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg4" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0, 0.32, 0)
+scale = Vector3(1.55, 0.085, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Solid" type="StaticBody3D" parent="Courtyard/MarketTeaTable" groups=["charge_obstacle"]]
+position = Vector3(0, 0.45, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/MarketTeaTable/Solid"]
+shape = SubResource("Shape5")
+
+[node name="Cloth1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.52, 0.912, -0.02)
+scale = Vector3(0.36, 0.018, 0.77)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="Cloth2" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.52, 0.79, 0.436)
+scale = Vector3(0.36, 0.24, 0.025)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_teal")
+cast_shadow = 0
+
+[node name="WovenStripe1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.415, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="WovenStripe2" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.625, 0.79, 0.454)
+scale = Vector3(0.025, 0.22, 0.015)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teapot1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.39, 1.06, 0.02)
+scale = Vector3(0.43, 0.31, 0.34)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Lid1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.39, 1.225, 0.02)
+scale = Vector3(0.26, 0.05, 0.23)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Spout1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.59, 1.1, 0.02)
+scale = Vector3(0.21, 0.075, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, -0.4)
+
+[node name="Knob1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(-0.39, 1.26, 0.02)
+scale = Vector3(0.06, 0.06, 0.06)
+mesh = SubResource("Clay")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Teacup1" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.11, 0.966, 0.15)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Teacup2" type="MeshInstance3D" parent="Courtyard/MarketTeaTable"]
+position = Vector3(0.34, 0.966, -0.13)
+scale = Vector3(0.14, 0.105, 0.14)
+mesh = SubResource("Cup")
+material_override = SubResource("Mat_porcelain")
+cast_shadow = 0
+
+[node name="Stool2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.66, 0.45, -2.52)
+scale = Vector3(0.69, 0.13, 0.48)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="StoolLeg3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.43, 0.22, -2.52)
+scale = Vector3(0.095, 0.42, 0.33)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="StoolLeg4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.89, 0.22, -2.52)
+scale = Vector3(0.095, 0.42, 0.33)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="StoolSolid2" type="StaticBody3D" parent="Courtyard" groups=["charge_obstacle"]]
+position = Vector3(5.66, 0.26, -2.52)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/StoolSolid2"]
+shape = SubResource("Shape6")
+
+[node name="BasketTable" type="Node3D" parent="Courtyard"]
+position = Vector3(5.82, 0, 4.7)
+rotation = Vector3(0, 1.42, 0)
+
+[node name="Top1" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(0, 0.83, 0)
+scale = Vector3(1.82, 0.14, 0.88)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_board")
+cast_shadow = 0
+
+[node name="Leg1" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(-0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg2" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(-0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail1" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(-0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Leg3" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(0.74, 0.42, -0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Leg4" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(0.74, 0.42, 0.31)
+scale = Vector3(0.1, 0.8, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Rail2" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(0.74, 0.28, 0)
+scale = Vector3(0.09, 0.08, 0.67)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Rail3" type="MeshInstance3D" parent="Courtyard/BasketTable"]
+position = Vector3(0, 0.32, 0)
+scale = Vector3(1.55, 0.085, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Solid" type="StaticBody3D" parent="Courtyard/BasketTable" groups=["charge_obstacle"]]
+position = Vector3(0, 0.45, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/BasketTable/Solid"]
+shape = SubResource("Shape5")
+
+[node name="TeaShop" type="Node3D" parent="Town"]
+position = Vector3(10.38, 0, 2.04)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 2.21, 0)
+scale = Vector3(8.25, 4.42, 4.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_plaster")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 0.29, 2.475)
+scale = Vector3(8.25, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-4.045, 2.21, 2.53)
+scale = Vector3(0.14, 4.42, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(4.045, 2.21, 2.53)
+scale = Vector3(0.14, 4.42, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.5575, 1.65, 2.505)
+scale = Vector3(1.8975, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.5575, 1.65, 2.55)
+scale = Vector3(1.7975, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-3.0319, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.5575, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.0831, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.5575, 1.65, 2.59)
+scale = Vector3(1.8975, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.5575, 1.085, 2.57)
+scale = Vector3(2.0175, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.65, 2.505)
+scale = Vector3(1.8975, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.65, 2.55)
+scale = Vector3(1.7975, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-0.47438, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0.47438, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.65, 2.59)
+scale = Vector3(1.8975, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.085, 2.57)
+scale = Vector3(2.0175, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.5575, 1.65, 2.505)
+scale = Vector3(1.8975, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.5575, 1.65, 2.55)
+scale = Vector3(1.7975, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.0831, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.5575, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(3.0319, 1.65, 2.59)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.5575, 1.65, 2.59)
+scale = Vector3(1.8975, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.5575, 1.085, 2.57)
+scale = Vector3(2.0175, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 3.57, 2.54)
+scale = Vector3(8.25, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.805, 3.97, 2.49)
+scale = Vector3(1.7325, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-3.005, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.805, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.605, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 3.97, 2.49)
+scale = Vector3(1.7325, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-0.2, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0.2, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.805, 3.97, 2.49)
+scale = Vector3(1.7325, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.605, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.805, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(3.005, 3.97, 2.54)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 4.7, -1.225)
+scale = Vector3(9.03, 0.15, 3.244)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 4.44, -2.67)
+scale = Vector3(9.03, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 4.7, 1.225)
+scale = Vector3(9.03, 0.15, 3.244)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 4.44, 2.67)
+scale = Vector3(9.03, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 5.04, 0)
+scale = Vector3(9.05, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-4.455, 5.11, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(4.455, 5.11, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="TeaHouseBoard" type="Sprite3D" parent="Town/TeaShop"]
+position = Vector3(0, 2.81, 2.55)
+texture = ExtResource("Tex_teahouse_plaque")
+pixel_size = 0.036000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+
+[node name="PotteryShop" type="Node3D" parent="Town"]
+position = Vector3(9.95, 0, -6.67)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.75, 0)
+scale = Vector3(6.8, 3.5, 4.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwall")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 0.29, 2.135)
+scale = Vector3(6.8, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-3.32, 1.75, 2.19)
+scale = Vector3(0.14, 3.5, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(3.32, 1.75, 2.19)
+scale = Vector3(0.14, 3.5, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.65, 2.165)
+scale = Vector3(1.564, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.65, 2.21)
+scale = Vector3(1.464, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.499, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-1.717, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.65, 2.25)
+scale = Vector3(1.564, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.085, 2.23)
+scale = Vector3(1.684, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.65, 2.165)
+scale = Vector3(1.564, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.65, 2.21)
+scale = Vector3(1.464, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-0.391, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0.391, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.65, 2.25)
+scale = Vector3(1.564, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.085, 2.23)
+scale = Vector3(1.684, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.108, 1.65, 2.165)
+scale = Vector3(1.564, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.108, 1.65, 2.21)
+scale = Vector3(1.464, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(1.717, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.108, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.499, 1.65, 2.25)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.108, 1.65, 2.25)
+scale = Vector3(1.564, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.108, 1.085, 2.23)
+scale = Vector3(1.684, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 3.78, -1.055)
+scale = Vector3(7.58, 0.15, 2.8632)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 3.52, -2.33)
+scale = Vector3(7.58, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 3.78, 1.055)
+scale = Vector3(7.58, 0.15, 2.8632)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 3.52, 2.33)
+scale = Vector3(7.58, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 4.12, 0)
+scale = Vector3(7.6, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-3.73, 4.19, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(3.73, 4.19, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="EastRearShop" type="Node3D" parent="Town"]
+position = Vector3(6.2, 0, 12.9)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.83, 0)
+scale = Vector3(6.9, 3.66, 4.3)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_plaster")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 0.29, 2.175)
+scale = Vector3(6.9, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-3.37, 1.83, 2.23)
+scale = Vector3(0.14, 3.66, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(3.37, 1.83, 2.23)
+scale = Vector3(0.14, 3.66, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.139, 1.65, 2.205)
+scale = Vector3(1.587, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.139, 1.65, 2.25)
+scale = Vector3(1.487, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.5358, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.139, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-1.7423, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.139, 1.65, 2.29)
+scale = Vector3(1.587, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.139, 1.085, 2.27)
+scale = Vector3(1.707, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.65, 2.205)
+scale = Vector3(1.587, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.65, 2.25)
+scale = Vector3(1.487, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-0.39675, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0.39675, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.65, 2.29)
+scale = Vector3(1.587, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 1.085, 2.27)
+scale = Vector3(1.707, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.139, 1.65, 2.205)
+scale = Vector3(1.587, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.139, 1.65, 2.25)
+scale = Vector3(1.487, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(1.7423, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.139, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.5358, 1.65, 2.29)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.139, 1.65, 2.29)
+scale = Vector3(1.587, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.139, 1.085, 2.27)
+scale = Vector3(1.707, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 2.81, 2.24)
+scale = Vector3(6.9, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.346, 3.21, 2.19)
+scale = Vector3(1.449, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.546, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.346, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-2.146, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.21, 2.19)
+scale = Vector3(1.449, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-0.2, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0.2, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.346, 3.21, 2.19)
+scale = Vector3(1.449, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.146, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.346, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(2.546, 3.21, 2.24)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.94, -1.075)
+scale = Vector3(7.68, 0.15, 2.908)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.68, -2.37)
+scale = Vector3(7.68, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.94, 1.075)
+scale = Vector3(7.68, 0.15, 2.908)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 3.68, 2.37)
+scale = Vector3(7.68, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(0, 4.28, 0)
+scale = Vector3(7.7, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(-3.78, 4.35, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/EastRearShop"]
+position = Vector3(3.78, 4.35, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="WestRearShop" type="Node3D" parent="Town"]
+position = Vector3(-3.5, 0, 12.9)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.9, 0)
+scale = Vector3(7, 3.8, 4.4)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwall")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 0.29, 2.225)
+scale = Vector3(7, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-3.42, 1.9, 2.28)
+scale = Vector3(0.14, 3.8, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(3.42, 1.9, 2.28)
+scale = Vector3(0.14, 3.8, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.17, 1.65, 2.255)
+scale = Vector3(1.61, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.17, 1.65, 2.3)
+scale = Vector3(1.51, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.5725, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.17, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-1.7675, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.17, 1.65, 2.34)
+scale = Vector3(1.61, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.17, 1.085, 2.32)
+scale = Vector3(1.73, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.65, 2.255)
+scale = Vector3(1.61, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.65, 2.3)
+scale = Vector3(1.51, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-0.4025, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0.4025, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.65, 2.34)
+scale = Vector3(1.61, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 1.085, 2.32)
+scale = Vector3(1.73, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.17, 1.65, 2.255)
+scale = Vector3(1.61, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.17, 1.65, 2.3)
+scale = Vector3(1.51, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(1.7675, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.17, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.5725, 1.65, 2.34)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.17, 1.65, 2.34)
+scale = Vector3(1.61, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.17, 1.085, 2.32)
+scale = Vector3(1.73, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 2.95, 2.29)
+scale = Vector3(7, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.38, 3.35, 2.24)
+scale = Vector3(1.47, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.58, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.38, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-2.18, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 3.35, 2.24)
+scale = Vector3(1.47, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-0.2, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0.2, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.38, 3.35, 2.24)
+scale = Vector3(1.47, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.18, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.38, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(2.58, 3.35, 2.29)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 4.08, -1.1)
+scale = Vector3(7.78, 0.15, 2.964)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 3.82, -2.42)
+scale = Vector3(7.78, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 4.08, 1.1)
+scale = Vector3(7.78, 0.15, 2.964)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 3.82, 2.42)
+scale = Vector3(7.78, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(0, 4.42, 0)
+scale = Vector3(7.8, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(-3.83, 4.49, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/WestRearShop"]
+position = Vector3(3.83, 4.49, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="MarketLeft" type="Node3D" parent="Town"]
+position = Vector3(-6.9, 0, -15.2)
+rotation = Vector3(0, 0.05, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.74, 0)
+scale = Vector3(6.25, 3.48, 4.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_plaster")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 0.29, 2.075)
+scale = Vector3(6.25, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-3.045, 1.74, 2.13)
+scale = Vector3(0.14, 3.48, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(3.045, 1.74, 2.13)
+scale = Vector3(0.14, 3.48, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.9375, 1.65, 2.105)
+scale = Vector3(1.4375, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.9375, 1.65, 2.15)
+scale = Vector3(1.3375, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-2.2969, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.9375, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.5781, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.9375, 1.65, 2.19)
+scale = Vector3(1.4375, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.9375, 1.085, 2.17)
+scale = Vector3(1.5575, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.65, 2.105)
+scale = Vector3(1.4375, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.65, 2.15)
+scale = Vector3(1.3375, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-0.35938, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0.35938, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.65, 2.19)
+scale = Vector3(1.4375, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.085, 2.17)
+scale = Vector3(1.5575, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.9375, 1.65, 2.105)
+scale = Vector3(1.4375, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.9375, 1.65, 2.15)
+scale = Vector3(1.3375, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.5781, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.9375, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(2.2969, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.9375, 1.65, 2.19)
+scale = Vector3(1.4375, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.9375, 1.085, 2.17)
+scale = Vector3(1.5575, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 3.76, -1.025)
+scale = Vector3(7.03, 0.15, 2.796)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 3.5, -2.27)
+scale = Vector3(7.03, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 3.76, 1.025)
+scale = Vector3(7.03, 0.15, 2.796)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 3.5, 2.27)
+scale = Vector3(7.03, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 4.1, 0)
+scale = Vector3(7.05, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-3.455, 4.17, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(3.455, 4.17, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="MarketRight" type="Node3D" parent="Town"]
+position = Vector3(6.3, 0, -14.1)
+rotation = Vector3(0, -0.03, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 2.085, 0)
+scale = Vector3(6, 4.17, 4.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwall")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 0.29, 2.075)
+scale = Vector3(6, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.92, 2.085, 2.13)
+scale = Vector3(0.14, 4.17, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.92, 2.085, 2.13)
+scale = Vector3(0.14, 4.17, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.86, 1.65, 2.105)
+scale = Vector3(1.38, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.86, 1.65, 2.15)
+scale = Vector3(1.28, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.205, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.86, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.515, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.86, 1.65, 2.19)
+scale = Vector3(1.38, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.86, 1.085, 2.17)
+scale = Vector3(1.5, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.65, 2.105)
+scale = Vector3(1.38, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.65, 2.15)
+scale = Vector3(1.28, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-0.345, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0.345, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.65, 2.19)
+scale = Vector3(1.38, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.085, 2.17)
+scale = Vector3(1.5, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.65, 2.105)
+scale = Vector3(1.38, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.65, 2.15)
+scale = Vector3(1.28, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.515, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.205, 1.65, 2.19)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.65, 2.19)
+scale = Vector3(1.38, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.085, 2.17)
+scale = Vector3(1.5, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 3.32, 2.14)
+scale = Vector3(6, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.04, 3.72, 2.09)
+scale = Vector3(1.26, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.24, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.04, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.84, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 3.72, 2.09)
+scale = Vector3(1.26, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-0.2, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0.2, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.04, 3.72, 2.09)
+scale = Vector3(1.26, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.84, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.04, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.24, 3.72, 2.14)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 4.45, -1.025)
+scale = Vector3(6.78, 0.15, 2.796)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 4.19, -2.27)
+scale = Vector3(6.78, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 4.45, 1.025)
+scale = Vector3(6.78, 0.15, 2.796)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 4.19, 2.27)
+scale = Vector3(6.78, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 4.79, 0)
+scale = Vector3(6.8, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-3.33, 4.86, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(3.33, 4.86, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="FarEaves" type="Node3D" parent="Town"]
+position = Vector3(-3.6, 0, -22.2)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.875, 0)
+scale = Vector3(6.4, 3.75, 3.5)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwall")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 0.29, 1.775)
+scale = Vector3(6.4, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-3.12, 1.875, 1.83)
+scale = Vector3(0.14, 3.75, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(3.12, 1.875, 1.83)
+scale = Vector3(0.14, 3.75, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.984, 1.65, 1.805)
+scale = Vector3(1.472, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.984, 1.65, 1.85)
+scale = Vector3(1.372, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-2.352, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.984, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.616, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.984, 1.65, 1.89)
+scale = Vector3(1.472, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.984, 1.085, 1.87)
+scale = Vector3(1.592, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.65, 1.805)
+scale = Vector3(1.472, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.65, 1.85)
+scale = Vector3(1.372, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-0.368, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0.368, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.65, 1.89)
+scale = Vector3(1.472, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 1.085, 1.87)
+scale = Vector3(1.592, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.984, 1.65, 1.805)
+scale = Vector3(1.472, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.984, 1.65, 1.85)
+scale = Vector3(1.372, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.616, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.984, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(2.352, 1.65, 1.89)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.984, 1.65, 1.89)
+scale = Vector3(1.472, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.984, 1.085, 1.87)
+scale = Vector3(1.592, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 2.9, 1.84)
+scale = Vector3(6.4, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-2.176, 3.3, 1.79)
+scale = Vector3(1.344, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-2.376, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-2.176, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-1.976, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 3.3, 1.79)
+scale = Vector3(1.344, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-0.2, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0.2, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(2.176, 3.3, 1.79)
+scale = Vector3(1.344, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(1.976, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(2.176, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(2.376, 3.3, 1.84)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 4.03, -0.875)
+scale = Vector3(7.18, 0.15, 2.46)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 3.77, -1.97)
+scale = Vector3(7.18, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 4.03, 0.875)
+scale = Vector3(7.18, 0.15, 2.46)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 3.77, 1.97)
+scale = Vector3(7.18, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(0, 4.37, 0)
+scale = Vector3(7.2, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(-3.53, 4.44, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/FarEaves"]
+position = Vector3(3.53, 4.44, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="FarCorner" type="Node3D" parent="Town"]
+position = Vector3(4.4, 0, -23.9)
+rotation = Vector3(0, -0.2, 0)
+
+[node name="Walls1" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 2.305, 0)
+scale = Vector3(6.5, 4.61, 4)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_plaster")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 0.29, 2.025)
+scale = Vector3(6.5, 0.57, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Column1" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-3.17, 2.305, 2.08)
+scale = Vector3(0.14, 4.61, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Column2" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(3.17, 2.305, 2.08)
+scale = Vector3(0.14, 4.61, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.015, 1.65, 2.055)
+scale = Vector3(1.495, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.015, 1.65, 2.1)
+scale = Vector3(1.395, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice1" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.3887, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice2" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.015, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice3" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-1.6413, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam4" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.015, 1.65, 2.14)
+scale = Vector3(1.495, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.015, 1.085, 2.12)
+scale = Vector3(1.615, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam6" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 1.65, 2.055)
+scale = Vector3(1.495, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam7" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 1.65, 2.1)
+scale = Vector3(1.395, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowLattice4" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-0.37375, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice5" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice6" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0.37375, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam8" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 1.65, 2.14)
+scale = Vector3(1.495, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam9" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 1.085, 2.12)
+scale = Vector3(1.615, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam10" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.015, 1.65, 2.055)
+scale = Vector3(1.495, 1.05, 0.07)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam11" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.015, 1.65, 2.1)
+scale = Vector3(1.395, 0.955, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="WindowLattice7" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(1.6413, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice8" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.015, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="WindowLattice9" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.3887, 1.65, 2.14)
+scale = Vector3(0.036, 1.05, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam12" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.015, 1.65, 2.14)
+scale = Vector3(1.495, 0.04, 0.035)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam13" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.015, 1.085, 2.12)
+scale = Vector3(1.615, 0.1, 0.18)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam14" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 3.76, 2.09)
+scale = Vector3(6.5, 0.16, 0.25)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam15" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.21, 4.16, 2.04)
+scale = Vector3(1.365, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam16" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.41, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam17" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.21, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam18" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-2.01, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.16, 2.04)
+scale = Vector3(1.365, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-0.2, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0.2, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.21, 4.16, 2.04)
+scale = Vector3(1.365, 0.4, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.01, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.21, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(2.41, 4.16, 2.09)
+scale = Vector3(0.035, 0.38, 0.04)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Roof1" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.89, -1)
+scale = Vector3(7.28, 0.15, 2.74)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.24, 0, 0)
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.63, -2.22)
+scale = Vector3(7.28, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Roof2" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.89, 1)
+scale = Vector3(7.28, 0.15, 2.74)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.24, 0, 0)
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 4.63, 2.22)
+scale = Vector3(7.28, 0.13, 0.16)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(0, 5.23, 0)
+scale = Vector3(7.3, 0.14, 0.22)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam30" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(-3.58, 5.3, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Beam31" type="MeshInstance3D" parent="Town/FarCorner"]
+position = Vector3(3.58, 5.3, 0)
+scale = Vector3(0.25, 0.18, 0.23)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="TeaBanner" type="Node3D" parent="Courtyard"]
+position = Vector3(5.82, 0, 0.31)
+rotation = Vector3(0, -0.45, 0)
+
+[node name="Mast1" type="MeshInstance3D" parent="Courtyard/TeaBanner"]
+position = Vector3(0, 1.61, 0.02)
+scale = Vector3(0.11, 3.22, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Mast2" type="MeshInstance3D" parent="Courtyard/TeaBanner"]
+position = Vector3(-0.44, 3.11, 0)
+scale = Vector3(0.93, 0.075, 0.075)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="TeaCloth" type="Sprite3D" parent="Courtyard/TeaBanner"]
+position = Vector3(-0.44, 2.3, 0.03)
+texture = ExtResource("Tex_tea_banner")
+pixel_size = 0.028000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+
+[node name="PoleSolid" type="StaticBody3D" parent="Courtyard/TeaBanner" groups=["charge_obstacle"]]
+position = Vector3(0, 1.59, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/TeaBanner/PoleSolid"]
+shape = SubResource("Shape7")
+
+[node name="Archway" type="Node3D" parent="MarketGate"]
+position = Vector3(0, 0, -9.97)
+
+[node name="Plinth1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 0.23, 0)
+scale = Vector3(0.63, 0.46, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_stone")
+cast_shadow = 0
+
+[node name="LacquerPillar1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 1.84, 0)
+scale = Vector3(0.33, 3.23, 0.34)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Bracket1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 2.97, 0)
+scale = Vector3(0.65, 0.18, 0.48)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Bracket2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 3.14, 0)
+scale = Vector3(0.94, 0.13, 0.55)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Band1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 0.52, 0)
+scale = Vector3(0.37, 0.075, 0.37)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Band2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-2.2, 2.86, 0)
+scale = Vector3(0.37, 0.075, 0.37)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="PillarSolid1" type="StaticBody3D" parent="MarketGate/Archway" groups=["charge_obstacle"]]
+position = Vector3(-2.2, 1.63, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="MarketGate/Archway/PillarSolid1"]
+shape = SubResource("Shape8")
+
+[node name="Plinth2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 0.23, 0)
+scale = Vector3(0.63, 0.46, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_stone")
+cast_shadow = 0
+
+[node name="LacquerPillar2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 1.84, 0)
+scale = Vector3(0.33, 3.23, 0.34)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Bracket3" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 2.97, 0)
+scale = Vector3(0.65, 0.18, 0.48)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Bracket4" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 3.14, 0)
+scale = Vector3(0.94, 0.13, 0.55)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Band3" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 0.52, 0)
+scale = Vector3(0.37, 0.075, 0.37)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Band4" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(2.2, 2.86, 0)
+scale = Vector3(0.37, 0.075, 0.37)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="PillarSolid2" type="StaticBody3D" parent="MarketGate/Archway" groups=["charge_obstacle"]]
+position = Vector3(2.2, 1.63, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="MarketGate/Archway/PillarSolid2"]
+shape = SubResource("Shape8")
+
+[node name="Beam1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.26, 0)
+scale = Vector3(5.55, 0.26, 0.49)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_red")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.74, 0)
+scale = Vector3(5.72, 0.11, 0.7)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="TiledRoof1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.68, -0.31)
+scale = Vector3(6, 0.14, 0.84)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(-0.31, 0, 0)
+
+[node name="Beam3" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.53, -0.68)
+scale = Vector3(6.15, 0.13, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="TiledRoof2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.68, 0.31)
+scale = Vector3(6, 0.14, 0.84)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0.31, 0, 0)
+
+[node name="Beam4" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.53, 0.68)
+scale = Vector3(6.15, 0.13, 0.15)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_ink")
+cast_shadow = 0
+
+[node name="Beam5" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.88, 0)
+scale = Vector3(6.09, 0.14, 0.19)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="EaveTip1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-3.04, 3.64, 0)
+scale = Vector3(0.55, 0.14, 1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0, 0, -0.23)
+
+[node name="Brace1" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(-1.79, 2.885, 0.03)
+scale = Vector3(0.94366, 0.15, 0.24)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 0, 0.70288)
+
+[node name="KnotL1" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(-2.66, 2.94, 0.14)
+texture = ExtResource("Tex_paper_lantern_small")
+pixel_size = 0.046000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="EaveTip2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(3.04, 3.64, 0)
+scale = Vector3(0.55, 0.14, 1)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_tile")
+cast_shadow = 0
+rotation = Vector3(0, 0, 0.23)
+
+[node name="Brace2" type="MeshInstance3D" parent="MarketGate/Archway"]
+position = Vector3(1.79, 2.885, 0.03)
+scale = Vector3(0.94366, 0.15, 0.24)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+rotation = Vector3(0, 0, 2.4387)
+
+[node name="Knot1" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(2.66, 2.94, 0.14)
+texture = ExtResource("Tex_paper_lantern_small")
+pixel_size = 0.046000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="StreetName" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(0, 3.26, 0.77)
+texture = ExtResource("Tex_market_plaque")
+pixel_size = 0.028000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+
+[node name="GateCurtain" type="Node3D" parent="MarketGate"]
+position = Vector3(0, 0, -9.97)
+
+[node name="HangingPanel1" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(-0.9, 2.02, 0)
+scale = Vector3(1.77, 1.99, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_rose")
+cast_shadow = 0
+
+[node name="Hem1" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(-0.9, 1.15, 0.037)
+scale = Vector3(1.75, 0.065, 0.025)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Seam1" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(-1.57, 2.02, 0.038)
+scale = Vector3(0.045, 1.98, 0.022)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Seam2" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(-0.23, 2.02, 0.038)
+scale = Vector3(0.045, 1.98, 0.022)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="HangingPanel2" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(0.9, 2.02, 0)
+scale = Vector3(1.77, 1.99, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_rose")
+cast_shadow = 0
+
+[node name="Hem2" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(0.9, 1.15, 0.037)
+scale = Vector3(1.75, 0.065, 0.025)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Seam3" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(0.23, 2.02, 0.038)
+scale = Vector3(0.045, 1.98, 0.022)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Seam4" type="MeshInstance3D" parent="MarketGate/GateCurtain"]
+position = Vector3(1.57, 2.02, 0.038)
+scale = Vector3(0.045, 1.98, 0.022)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Barrier" type="StaticBody3D" parent="MarketGate"]
+position = Vector3(0, 1.38, -9.97)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="MarketGate/Barrier"]
+shape = SubResource("Shape9")
+
+[node name="OpenLanterns" type="Node3D" parent="MarketGate"]
+position = Vector3(0, 0, -10.2)
+visible = false
+
+[node name="WelcomeL1" type="Sprite3D" parent="MarketGate/OpenLanterns"]
+position = Vector3(-1.52, 2.705, 0)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.020222
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Welcome1" type="Sprite3D" parent="MarketGate/OpenLanterns"]
+position = Vector3(1.52, 2.705, 0)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.020222
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="ExitMarker" type="Marker3D" parent="MarketGate"]
+position = Vector3(0, 0, -9)
+
+[node name="RiverWillow0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-10.4, 2.97, -5.8)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.060000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-14, 2.77, 8.3)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.056522
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow2" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-21, 2.52, -17.6)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.052174
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow3" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-32, 2.57, -1)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.053043
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow4" type="Sprite3D" parent="Riverbank"]
+position = Vector3(11, 2.77, -18)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.056522
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow5" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-11, 1.82, -18.8)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.040000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="RiverWillow6" type="Sprite3D" parent="Riverbank"]
+position = Vector3(10, 2.32, 13)
+texture = ExtResource("Tex_willow")
+pixel_size = 0.048696
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 115)
+
+[node name="MooredBoat0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-12, 0.018, -2)
+texture = ExtResource("Tex_awning_boat")
+pixel_size = 0.054000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 74, 24)
+
+[node name="MooredBoat1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-17, -0.126, 9)
+texture = ExtResource("Tex_awning_boat")
+pixel_size = 0.042000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 74, 24)
+
+[node name="MooredBoat2" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-20, -0.306, -11)
+texture = ExtResource("Tex_awning_boat")
+pixel_size = 0.027000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 74, 24)
+
+[node name="Lotus0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-10, -0.62, 2)
+texture = ExtResource("Tex_lotus")
+pixel_size = 0.038000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Lotus1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-12, -0.62, -3.8)
+texture = ExtResource("Tex_lotus")
+pixel_size = 0.038000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Lotus2" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-12.3, -0.62, 7)
+texture = ExtResource("Tex_lotus")
+pixel_size = 0.038000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Lotus3" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-16, -0.62, -10)
+texture = ExtResource("Tex_lotus")
+pixel_size = 0.038000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Lotus4" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-22, -0.62, 4)
+texture = ExtResource("Tex_lotus")
+pixel_size = 0.038000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Reeds0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-7.8, 0.18, 2.8)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.016667
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Reeds1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-8.5, 0.28, -9.7)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.020000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Reeds2" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-8.1, 0.17, 6.7)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.016333
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="Reeds3" type="Sprite3D" parent="Riverbank"]
+position = Vector3(7.7, 0.115, -8.9)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.014500
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="RiversideHomes0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-38, 1.63, 0)
+texture = ExtResource("Tex_riverside_houses")
+pixel_size = 0.187000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 59, 18)
+
+[node name="RiversideHomes1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-35, 1.63, -20)
+texture = ExtResource("Tex_riverside_houses")
+pixel_size = 0.187000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 59, 18)
+
+[node name="RiversideHomes2" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-32, 1.63, 15)
+texture = ExtResource("Tex_riverside_houses")
+pixel_size = 0.187000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 59, 18)
+
+[node name="OppositeStage" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-27, 2.38, -10)
+texture = ExtResource("Tex_opera_stage")
+pixel_size = 0.161000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 69, 37)
+
+[node name="LanternStand0" type="Node3D" parent="Courtyard"]
+position = Vector3(-6.8, 0, 1.4)
+
+[node name="Pole1" type="MeshInstance3D" parent="Courtyard/LanternStand0"]
+position = Vector3(0, 1.57, 0)
+scale = Vector3(0.13, 3.14, 0.13)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Arm1" type="MeshInstance3D" parent="Courtyard/LanternStand0"]
+position = Vector3(0.27, 3.05, 0)
+scale = Vector3(0.71, 0.1, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Brace1" type="MeshInstance3D" parent="Courtyard/LanternStand0"]
+position = Vector3(0.22, 2.83, 0)
+scale = Vector3(0.58138, 0.07, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, 0.71236)
+
+[node name="Foot1" type="MeshInstance3D" parent="Courtyard/LanternStand0"]
+position = Vector3(0, 0.16, 0)
+scale = Vector3(0.32, 0.32, 0.32)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Lantern" type="Sprite3D" parent="Courtyard/LanternStand0"]
+position = Vector3(0.52, 2.49, 0)
+texture = ExtResource("Tex_river_carp_lantern")
+pixel_size = 0.0164
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="PoleSolid" type="StaticBody3D" parent="Courtyard/LanternStand0" groups=["charge_obstacle"]]
+position = Vector3(0, 1.47, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/LanternStand0/PoleSolid"]
+shape = SubResource("Shape10")
+
+[node name="LanternStand1" type="Node3D" parent="Courtyard"]
+position = Vector3(-6.82, 0, -7.75)
+
+[node name="Pole1" type="MeshInstance3D" parent="Courtyard/LanternStand1"]
+position = Vector3(0, 1.57, 0)
+scale = Vector3(0.13, 3.14, 0.13)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Arm1" type="MeshInstance3D" parent="Courtyard/LanternStand1"]
+position = Vector3(0.27, 3.05, 0)
+scale = Vector3(0.71, 0.1, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Brace1" type="MeshInstance3D" parent="Courtyard/LanternStand1"]
+position = Vector3(0.22, 2.83, 0)
+scale = Vector3(0.58138, 0.07, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, 0.71236)
+
+[node name="Foot1" type="MeshInstance3D" parent="Courtyard/LanternStand1"]
+position = Vector3(0, 0.16, 0)
+scale = Vector3(0.32, 0.32, 0.32)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Lantern" type="Sprite3D" parent="Courtyard/LanternStand1"]
+position = Vector3(0.52, 2.47, 0)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.025333
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="PoleSolid" type="StaticBody3D" parent="Courtyard/LanternStand1" groups=["charge_obstacle"]]
+position = Vector3(0, 1.47, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/LanternStand1/PoleSolid"]
+shape = SubResource("Shape10")
+
+[node name="LanternStand2" type="Node3D" parent="Courtyard"]
+position = Vector3(6.85, 0, -6.25)
+
+[node name="Pole1" type="MeshInstance3D" parent="Courtyard/LanternStand2"]
+position = Vector3(0, 1.57, 0)
+scale = Vector3(0.13, 3.14, 0.13)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Arm1" type="MeshInstance3D" parent="Courtyard/LanternStand2"]
+position = Vector3(-0.27, 3.05, 0)
+scale = Vector3(0.71, 0.1, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Brace1" type="MeshInstance3D" parent="Courtyard/LanternStand2"]
+position = Vector3(-0.22, 2.83, 0)
+scale = Vector3(0.58138, 0.07, 0.09)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+rotation = Vector3(0, 0, 2.4292)
+
+[node name="Foot1" type="MeshInstance3D" parent="Courtyard/LanternStand2"]
+position = Vector3(0, 0.16, 0)
+scale = Vector3(0.32, 0.32, 0.32)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_base")
+cast_shadow = 0
+
+[node name="Lantern" type="Sprite3D" parent="Courtyard/LanternStand2"]
+position = Vector3(-0.52, 2.47, 0)
+texture = ExtResource("Tex_paper_lantern_large")
+pixel_size = 0.025333
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+
+[node name="PoleSolid" type="StaticBody3D" parent="Courtyard/LanternStand2" groups=["charge_obstacle"]]
+position = Vector3(0, 1.47, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="Courtyard/LanternStand2/PoleSolid"]
+shape = SubResource("Shape10")
+
+[node name="WindowAwning1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-2.125, 2.51, 2.43)
+scale = Vector3(1.5625, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-2.125, 2.4, 2.86)
+scale = Vector3(1.5625, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+
+[node name="AwningBracket1" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-2.8125, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-1.4375, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-2.125, 0.96, 2.23)
+scale = Vector3(1.625, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="WindowAwning2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(2.125, 2.51, 2.43)
+scale = Vector3(1.5625, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance2" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(2.125, 2.4, 2.86)
+scale = Vector3(1.5625, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+
+[node name="AwningBracket3" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(1.4375, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket4" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(2.8125, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(2.125, 0.96, 2.23)
+scale = Vector3(1.625, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.22, 2.22)
+scale = Vector3(0.9, 2.04, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.19, 2.29)
+scale = Vector3(0.71, 1.9, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(-0.23, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0.23, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 0.49, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.1, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0, 1.94, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/MarketLeft"]
+position = Vector3(0.23, 1.09, 2.35)
+scale = Vector3(0.12, 0.04, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowAwning1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.04, 2.51, 2.43)
+scale = Vector3(1.5, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.04, 2.4, 2.86)
+scale = Vector3(1.5, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+
+[node name="AwningBracket1" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.7, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-1.38, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam32" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-2.04, 0.96, 2.23)
+scale = Vector3(1.56, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="WindowAwning2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.04, 2.51, 2.43)
+scale = Vector3(1.5, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance2" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.04, 2.4, 2.86)
+scale = Vector3(1.5, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+
+[node name="AwningBracket3" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(1.38, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket4" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.7, 2.5, 2.36)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam33" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(2.04, 0.96, 2.23)
+scale = Vector3(1.56, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam34" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.22, 2.22)
+scale = Vector3(0.9, 2.04, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam35" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.19, 2.29)
+scale = Vector3(0.71, 1.9, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="Beam36" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(-0.23, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam37" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam38" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0.23, 1.22, 2.327)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam39" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 0.49, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam40" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.1, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam41" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0, 1.94, 2.33)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam42" type="MeshInstance3D" parent="Town/MarketRight"]
+position = Vector3(0.23, 1.09, 2.35)
+scale = Vector3(0.12, 0.04, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowAwning1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.805, 2.51, 2.83)
+scale = Vector3(2.0625, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.805, 2.4, 3.26)
+scale = Vector3(2.0625, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+
+[node name="AwningBracket1" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-3.7125, 2.5, 2.76)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-1.8975, 2.5, 2.76)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam32" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-2.805, 0.96, 2.63)
+scale = Vector3(2.145, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="WindowAwning2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.805, 2.51, 2.83)
+scale = Vector3(2.0625, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance2" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.805, 2.4, 3.26)
+scale = Vector3(2.0625, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_cloth")
+cast_shadow = 0
+
+[node name="AwningBracket3" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(1.8975, 2.5, 2.76)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket4" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(3.7125, 2.5, 2.76)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam33" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(2.805, 0.96, 2.63)
+scale = Vector3(2.145, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam34" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.22, 2.62)
+scale = Vector3(0.9, 2.04, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam35" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.19, 2.69)
+scale = Vector3(0.71, 1.9, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="Beam36" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(-0.23, 1.22, 2.727)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam37" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.22, 2.727)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam38" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0.23, 1.22, 2.727)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam39" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 0.49, 2.73)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam40" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.1, 2.73)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam41" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0, 1.94, 2.73)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam42" type="MeshInstance3D" parent="Town/TeaShop"]
+position = Vector3(0.23, 1.09, 2.75)
+scale = Vector3(0.12, 0.04, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="WindowAwning1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.312, 2.51, 2.49)
+scale = Vector3(1.7, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.312, 2.4, 2.92)
+scale = Vector3(1.7, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+
+[node name="AwningBracket1" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-3.06, 2.5, 2.42)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-1.564, 2.5, 2.42)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam19" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-2.312, 0.96, 2.29)
+scale = Vector3(1.768, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="WindowAwning2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.312, 2.51, 2.49)
+scale = Vector3(1.7, 0.08, 0.9)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Valance2" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.312, 2.4, 2.92)
+scale = Vector3(1.7, 0.16, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_flagblue")
+cast_shadow = 0
+
+[node name="AwningBracket3" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(1.564, 2.5, 2.42)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="AwningBracket4" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(3.06, 2.5, 2.42)
+scale = Vector3(0.048, 0.067, 0.6)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam20" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(2.312, 0.96, 2.29)
+scale = Vector3(1.768, 0.09, 0.28)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Beam21" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.22, 2.28)
+scale = Vector3(0.9, 2.04, 0.11)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_lattice")
+cast_shadow = 0
+
+[node name="Beam22" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.19, 2.35)
+scale = Vector3(0.71, 1.9, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_coolwood")
+cast_shadow = 0
+
+[node name="Beam23" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(-0.23, 1.22, 2.387)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam24" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.22, 2.387)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam25" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0.23, 1.22, 2.387)
+scale = Vector3(0.036, 1.89, 0.026)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam26" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 0.49, 2.39)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam27" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.1, 2.39)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam28" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0, 1.94, 2.39)
+scale = Vector3(0.76, 0.045, 0.029)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_post")
+cast_shadow = 0
+
+[node name="Beam29" type="MeshInstance3D" parent="Town/PotteryShop"]
+position = Vector3(0.23, 1.09, 2.41)
+scale = Vector3(0.12, 0.04, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Mat_gold")
+cast_shadow = 0
+
+[node name="Baskets" type="Node3D" parent="Town/MarketLeft"]
+position = Vector3(-1.6, 0, 2.43)
+
+[node name="Basket1" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0, 0.26, 0)
+scale = Vector3(0.8525, 0.451, 0.605)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker1" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0, 0.1335, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker2" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0, 0.30675, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker3" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0, 0.4085, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket2" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.55, 0.2, 0.08)
+scale = Vector3(0.6665, 0.3526, 0.473)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker4" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.55, 0.1011, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker5" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.55, 0.23655, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker6" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.55, 0.3161, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket3" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.08, 0.66, 0)
+scale = Vector3(0.744, 0.3936, 0.528)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker7" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.08, 0.5496, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker8" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.08, 0.7008, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker9" type="MeshInstance3D" parent="Town/MarketLeft/Baskets"]
+position = Vector3(0.08, 0.7896, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Baskets" type="Node3D" parent="Town/TeaShop"]
+position = Vector3(2.5, 0, 2.74)
+
+[node name="Basket1" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0, 0.26, 0)
+scale = Vector3(0.8525, 0.451, 0.605)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker1" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0, 0.1335, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker2" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0, 0.30675, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker3" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0, 0.4085, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket2" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.55, 0.2, 0.08)
+scale = Vector3(0.6665, 0.3526, 0.473)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker4" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.55, 0.1011, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker5" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.55, 0.23655, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker6" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.55, 0.3161, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket3" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.08, 0.66, 0)
+scale = Vector3(0.744, 0.3936, 0.528)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker7" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.08, 0.5496, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker8" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.08, 0.7008, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker9" type="MeshInstance3D" parent="Town/TeaShop/Baskets"]
+position = Vector3(0.08, 0.7896, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Baskets" type="Node3D" parent="Town/MarketRight"]
+position = Vector3(2, 0, 2.43)
+
+[node name="Basket1" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0, 0.26, 0)
+scale = Vector3(0.8525, 0.451, 0.605)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker1" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0, 0.1335, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker2" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0, 0.30675, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker3" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0, 0.4085, 0)
+scale = Vector3(0.825, 0.03025, 0.6435)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket2" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.55, 0.2, 0.08)
+scale = Vector3(0.6665, 0.3526, 0.473)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker4" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.55, 0.1011, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker5" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.55, 0.23655, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker6" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.55, 0.3161, 0.08)
+scale = Vector3(0.645, 0.02365, 0.5031)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Basket3" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.08, 0.66, 0)
+scale = Vector3(0.744, 0.3936, 0.528)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_endgrain")
+cast_shadow = 0
+
+[node name="Wicker7" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.08, 0.5496, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker8" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.08, 0.7008, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="Wicker9" type="MeshInstance3D" parent="Town/MarketRight/Baskets"]
+position = Vector3(0.08, 0.7896, 0)
+scale = Vector3(0.72, 0.0264, 0.5616)
+mesh = SubResource("Pot")
+material_override = SubResource("Mat_edge")
+cast_shadow = 0
+
+[node name="TownFlagLeft" type="Sprite3D" parent="Town"]
+position = Vector3(-4.3, 3.75, -10.85)
+texture = ExtResource("Tex_opera_flags")
+pixel_size = 0.046000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+rotation = Vector3(0, -0.1, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 26)
+
+[node name="TownFlagRight" type="Sprite3D" parent="Town"]
+position = Vector3(4.85, 3.62, -11.33)
+texture = ExtResource("Tex_opera_flags")
+pixel_size = 0.046000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+rotation = Vector3(0, 0.08, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 26)
+
+[node name="ReedTip0" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-9.4, 0.32, -8.5)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.023000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 88, 47)
+
+[node name="ReedTip1" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-8.4, 0.32, 3.5)
+texture = ExtResource("Tex_flower_bank")
+pixel_size = 0.023000
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+double_sided = true
+billboard = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 88, 47)
+
+[node name="EgretWoodblock" type="Sprite3D" parent="MarketGate/GateCurtain"]
+position = Vector3(0, 2.02, 0.063)
+texture = ExtResource("Tex_egret_split_curtain")
+pixel_size = 0.0245
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="WestCarving" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(-1.62, 2.82, 0.19)
+texture = ExtResource("Tex_camellia_spandrel")
+pixel_size = 0.0208
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="EastCarving" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(1.62, 2.82, 0.19)
+texture = ExtResource("Tex_camellia_spandrel")
+pixel_size = 0.0208
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+flip_h = true
+
+[node name="LeftCarving" type="Sprite3D" parent="Courtyard/TeaAwning"]
+position = Vector3(-3.24, 2.76, -1.625)
+texture = ExtResource("Tex_camellia_spandrel")
+pixel_size = 0.0234
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="RightCarving" type="Sprite3D" parent="Courtyard/TeaAwning"]
+position = Vector3(3.24, 2.76, -1.625)
+texture = ExtResource("Tex_camellia_spandrel")
+pixel_size = 0.0234
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+flip_h = true
+
+[node name="TwiningVine" type="Sprite3D" parent="Town/MarketLeft"]
+position = Vector3(-1.23, 2.45, 2.75)
+texture = ExtResource("Tex_trellised_wisteria")
+pixel_size = 0.026
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="CourtyardVine" type="Sprite3D" parent="Town/TeaShop"]
+position = Vector3(1.25, 2.89, 3.04)
+texture = ExtResource("Tex_trellised_wisteria")
+pixel_size = 0.031
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+flip_h = true
+
+[node name="DryingTeaLeaves" type="Sprite3D" parent="Courtyard/BasketTable"]
+position = Vector3(0.12, 1.13, 0.04)
+texture = ExtResource("Tex_tea_drying_basket")
+pixel_size = 0.014
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+billboard = 2
+
+[node name="WestRidgeCarp" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(-2.71, 4.15, 0.04)
+texture = ExtResource("Tex_clay_ridge_tail")
+pixel_size = 0.0159
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="EastRidgeCarp" type="Sprite3D" parent="MarketGate/Archway"]
+position = Vector3(2.71, 4.15, 0.04)
+texture = ExtResource("Tex_clay_ridge_tail")
+pixel_size = 0.0159
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+flip_h = true
+
+[node name="PotteryPaperWindow" type="Sprite3D" parent="Town/PotteryShop"]
+position = Vector3(-2.108, 1.65, 2.27)
+texture = ExtResource("Tex_potters_window")
+pixel_size = 0.0213
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="MarketPaperWindow" type="Sprite3D" parent="Town/MarketRight"]
+position = Vector3(1.86, 1.65, 2.23)
+texture = ExtResource("Tex_potters_window")
+pixel_size = 0.0184
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+
+[node name="OldQuayWillow" type="Sprite3D" parent="Riverbank"]
+position = Vector3(-5.35, 2.66, -0.99)
+texture = ExtResource("Tex_leaning_quay_willow")
+pixel_size = 0.038
+texture_filter = 0
+alpha_cut = 1
+cast_shadow = 0
+rotation = Vector3(0, -0.22, 0)

@@ -1,0 +1,42 @@
+《又一声》音乐与音效
+
+课堂入梦 · 开场配乐
+《月明悠悠》Serene Moonlight　Music by 小逸Eiyue
+出自 Free Traditional Chinese Music Pack I
+https://xiaoyi3606.itch.io/free-traditional-chinese-music-pack-i
+游戏开场节选原录音，按课堂、床边和水旗出场调节音量
+作者允许用于个人与商业游戏，保留原作者署名，禁止单独转售或再分发音频
+
+标题页 · 开场配乐
+《Fleeting Years》　Music by 小逸Eiyue
+出自 Free Traditional Chinese Music Pack I
+https://xiaoyi3606.itch.io/free-traditional-chinese-music-pack-i
+游戏取原曲前 84 秒，降为 48kHz 并压成 Ogg，首尾加淡入淡出供循环
+作者允许用于个人与商业游戏，署名为 "Music by 小逸Eiyue"，禁止单独转售或再分发音频
+
+BiteMe Games — Chinese Game Music
+https://bitemegames.itch.io/chinese-game-music
+Lotus Pond — Loop / 标题、茶棚、渡口
+Dragon Dance — Loop / 战斗，原曲 140 BPM，游戏版保音高调整为 100 BPM
+作者允许在商业游戏中使用，署名可选，禁止将素材本身转售
+
+Leohpaz — RPG Essentials SFX - Free!
+https://leohpaz.itch.io/rpg-essentials-sfx-free
+42_Cling_climb_03 / 开匣
+12_Step_wood_03 / 合匣
+08_Step_rock_02 / 装石
+56_Attack_03 / 投掷
+61_Hit_03 / 命中
+013_Confirm_03 / 亮纹石与成功提示
+游戏版裁去首尾静音并调整音量，素材随游戏使用和发行，署名可选，禁止作为音效包单独再发布
+
+三折巡演 · 原创器乐与场景配乐
+长亭对答（butterfly_duet）　梁祝书院、长亭与化蝶　拨弦与弓弦对答
+游湖雨（white_lake）　西湖借伞与断桥重逢　笛声、低弦与雨滴
+金山潮（white_tide）　水斗　拨弦、短弓与锣鼓
+梭还家（loom_home）　木兰拆帖与归家　织机木音、弓弦与轻拨
+驿鼓行（mulan_march）　木兰递送军帖　低鼓与弦乐应答
+以上五首为本项目原创合成器乐，100 BPM，4/4拍
+
+赐福显身 · 原创合成短句
+韩湘子的三音箫句、哪吒的双轮飞转、织女的拨梭、雷公的一击闷鼓均为本项目合成

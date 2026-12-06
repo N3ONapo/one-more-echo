@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/teahouse/stage_interval.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/title/controls_playbill.tscn" id="playbill"]
+[ext_resource type="Texture2D" path="res://art/teahouse/hud/last_ferry.png" id="landing"]
+[ext_resource type="Script" path="res://scenes/teahouse/achievement_book.gd" id="achievement_book"]
+
+[node name="Interval" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+texture_filter = 1
+script = ExtResource("script")
+
+[node name="Dye" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.09, 0.14, 0.19, 0.84)
+
+[node name="Landing" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("landing")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Print" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Emblem" type="TextureRect" parent="Print"]
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Place" type="Label" parent="Print"]
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Print"]
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Print"]
+autowrap_mode = 3
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Action" type="Button" parent="Print"]
+mouse_default_cursor_shape = 2
+
+[node name="Guide" type="Button" parent="Print"]
+mouse_default_cursor_shape = 2
+flat = true
+text = "操作说明"
+
+[node name="Achievements" type="Button" parent="Print"]
+mouse_default_cursor_shape = 2
+flat = true
+text = "成就戏簿"
+
+[node name="Title" type="Button" parent="Print"]
+mouse_default_cursor_shape = 2
+flat = true
+text = "返回标题"
+
+[node name="Quit" type="Button" parent="Print"]
+mouse_default_cursor_shape = 2
+flat = true
+text = "退出到桌面"
+
+[node name="Playbill" parent="." instance=ExtResource("playbill")]
+
+[node name="AchievementBook" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("achievement_book")

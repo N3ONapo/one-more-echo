@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/opera/opera_tour.gd" id="encounter"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/teahouse/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://scenes/teahouse/beat_clock.gd" id="clock"]
+[ext_resource type="Script" path="res://scenes/opera/tour_music.gd" id="sound"]
+[ext_resource type="Script" path="res://scenes/teahouse/keyboard_input.gd" id="input"]
+[ext_resource type="Script" path="res://scenes/teahouse/dialogue_port.gd" id="dialogue"]
+
+[ext_resource type="Script" path="res://scenes/opera/ferry_ledger.gd" id="ledger"]
+[ext_resource type="Script" path="res://scenes/opera/play_choice.gd" id="choice"]
+
+[ext_resource type="Script" path="res://scenes/opera/illustrated_bill.gd" id="bill_art"]
+
+[node name="TouringCompany" type="Node3D"]
+script = ExtResource("encounter")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector3(0, 0.02, 5)
+
+[node name="BeatClock" type="Node" parent="."]
+script = ExtResource("clock")
+
+[node name="TeaSound" type="Node" parent="."]
+script = ExtResource("sound")
+
+[node name="DialoguePort" type="Node" parent="."]
+script = ExtResource("dialogue")
+
+[node name="KeyboardInput" type="Node" parent="."]
+script = ExtResource("input")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="Interface" instance=ExtResource("hud")]
+
+[node name="PlayChoice" type="Control" parent="Interface"]
+visible = false
+script = ExtResource("choice")
+
+[node name="Ledger" type="Control" parent="Interface"]
+visible = false
+script = ExtResource("ledger")
+
+[node name="IllustratedBill" type="Control" parent="Interface"]
+visible = false
+script = ExtResource("bill_art")
