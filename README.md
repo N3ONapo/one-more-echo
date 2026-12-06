@@ -2,7 +2,7 @@
 
 听锣，踩拍，掷石。上回送进接应棚的平安信，木兰这次见面还记得。
 
-[▶ 观看 89.6 秒实机宣传片](https://n3onapo.github.io/one-more-echo/pv.html)　·　[网页试玩](https://n3onapo.github.io/one-more-echo/)　·　[下载 MP4](https://raw.githubusercontent.com/N3ONapo/one-more-echo/main/docs/ripple.mp4)
+[▶ 观看 89.6 秒实机宣传片](https://n3onapo.github.io/one-more-echo/pv.html)　·　[itch.io 试玩及桌面下载](https://n3onapo.itch.io/one-more-echo)　·　[备用网页试玩](https://n3onapo.github.io/one-more-echo/)　·　[下载 MP4](https://raw.githubusercontent.com/N3ONapo/one-more-echo/main/docs/ripple.mp4)
 
 [![断桥雾蛟 · 点击观看预告片](docs/river.png)](https://n3onapo.github.io/one-more-echo/pv.html)
 
